@@ -32,5 +32,26 @@ Get this image on:
 
 * https://hub.docker.com/repository/docker/sinfallas/base-python-poetry/general
 
+## Build (Docker Buildx Bake)
+
+All supported Python versions (`3.11`–`3.15` + `latest`) are built in parallel for `linux/amd64` and `linux/arm64` from a single `Dockerfile` using `docker-bake.hcl` and `buildkitd.toml`:
+
+```bash
+# Build and push all Python versions in parallel
+./build.sh
+
+# Build and push a single version (python-3-15 also pushes :latest)
+./build.sh python-3-15
+
+# Preview the resolved Bake plan without building
+./build.sh --print
+
+# Build without pushing or force a cache-free rebuild
+PUSH=false ./build.sh python-3-15
+NO_CACHE=true ./build.sh
+
+# Recreate the builder after editing buildkitd.toml
+RECREATE_BUILDER=true ./build.sh --print
+```
 
 Copyright (C) 2026 Jesus Palencia <sinfallas@gmail.com> (Creado en Tecno Consultores)

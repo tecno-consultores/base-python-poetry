@@ -1,0 +1,20 @@
+[worker.oci]
+  enabled = true
+  # Limita pasos concurrentes para aprovechar CPU multi-nucleo sin saturar RAM con QEMU arm64
+  max-parallelism = 4
+  gc = true
+
+  [[worker.oci.gcpolicy]]
+    keepDuration = "168h"
+    reservedSpace = "2GB"
+    maxUsedSpace = "4GB"
+    filters = [
+      "type==source.local",
+      "type==exec.cachemount",
+      "type==source.git.checkout",
+    ]
+
+  [[worker.oci.gcpolicy]]
+    all = true
+    reservedSpace = "4GB"
+    maxUsedSpace = "20GB"
